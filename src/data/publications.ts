@@ -22,7 +22,7 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     title: "Spatio-temporal complementarity-driven planning for cost-effective renewable hosting capacity enhancement in flexible power distribution networks",
-    authors: "Yaxiong Wu, Tao Yu, Ziyao Wang",
+    authors: "Yaxiong Wu, Tao Yu, Ziyao Wang*",
     venue: "International Journal of Electrical Power & Energy Systems",
     year: 2026,
     volume: "181",
