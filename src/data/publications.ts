@@ -21,6 +21,21 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    title: "Spatio-temporal complementarity-driven planning for cost-effective renewable hosting capacity enhancement in flexible power distribution networks",
+    authors: "Yaxiong Wu, Tao Yu, Ziyao Wang",
+    venue: "International Journal of Electrical Power & Energy Systems",
+    year: 2026,
+    volume: "181",
+    pages: "112114",
+    status: "Published",
+    type: "Journal",
+    tags: ["Distribution Network Planning", "Renewable Energy", "Hosting Capacity", "Flexibility"],
+    doi: "https://doi.org/10.1016/j.ijepes.2026.112114",
+    paperLink: "https://www.sciencedirect.com/science/article/pii/S0142061526005569",
+    codeLink: "#",
+    selected: true
+  },
+  {
     title: "Distribution Network Resilience Enhancement with Coordinated Mobile V2G Stations and Electric Vehicles from Parking Lots",
     authors: "Yushen Gong, Wencong Xiao, Tao Yu, Yufeng Wu, Zhenning Pan, Jiang Zeng, Ziyao Wang*, Ruobing Liu",
     venue: "Scientific Reports",
