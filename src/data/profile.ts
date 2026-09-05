@@ -143,7 +143,7 @@ export const profile = {
   books: [
     {
       title: "Intelligent Planning of New-Type Distribution Networks",
-      authors: "Tao Yu, Ziyao Wang, Liming Sun, et al.",
+      authors: "Tao Yu, Ziyao Wang, Liming Sun, Wencong Xiao",
       publisher: "Science Press",
       type: "Monograph"
     }

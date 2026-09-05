@@ -122,7 +122,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Optimal Smart Switch Deployment with Tri-Layer Synergized Resilience Enhancement Considering Multiple Heterogeneous Faults",
-    authors: "Ziyao Wang, Yu Tao, Fan Pengyi, et al.",
+    authors: "Ziyao Wang, Tao Yu, Pengyi Fan, Zhenning Pan, Wei Chen",
     venue: "IEEE Transactions on Smart Grid",
     year: 2025,
     volume: "16(5)",
@@ -130,7 +130,7 @@ export const publications: Publication[] = [
     status: "Published",
     type: "Journal",
     tags: ["Resilience Assessment", "Smart Distribution Networks", "Switch Planning"],
-    doi: "#",
+    doi: "https://doi.org/10.1109/TSG.2025.3569999",
     paperLink: "https://ieeexplore.ieee.org/document/11004034",
     codeLink: "#",
     selected: true
@@ -152,7 +152,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Optimal Double Q AC-DC Hybrid Distribution System Planning with Explicit Topology-variable-based Reliability Assessment",
-    authors: "Ziyao Wang, Lipeng Zhong, Zhenning Pan, et al.",
+    authors: "Ziyao Wang, Lipeng Zhong, Zhenning Pan, Tao Yu, Xingyu Qiu",
     venue: "Applied Energy",
     year: 2022,
     volume: "322",
@@ -167,7 +167,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Explicit Reliability Incorporated Switches Planning of Smart Distribution System with High Flexibility",
-    authors: "Ziyao Wang, Dan Lin, Tao Yu, et al.",
+    authors: "Ziyao Wang, Dan Lin, Tao Yu, Guangxuan Zeng, Zhenning Pan",
     venue: "International Journal of Electrical Power & Energy Systems",
     year: 2023,
     volume: "145",
@@ -182,7 +182,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Key Methods for Artificial Intelligence Recognition of Power Grid Substation Wiring Diagrams",
-    authors: "Ziyao Wang, Qingquan Luo, Wencong Xiao, et al.",
+    authors: "Ziyao Wang, Qingquan Luo, Wencong Xiao, Yipeng Wang, Tao Yu",
     venue: "Automation of Electric Power Systems",
     year: 2023,
     volume: "47(2)",
@@ -242,7 +242,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Optimal Deployment of Multi-type Switches in Flexible Distribution Network by Explicitly Integrating Reliability Expressions",
-    authors: "Pengyi Fan, Tao Yu, Ziyao Wang*, Wencong Xiao, Zhengning Pan",
+    authors: "Pengyi Fan, Tao Yu, Ziyao Wang*, Wencong Xiao, Zhenning Pan",
     venue: "Proceedings of the CSEE",
     year: 2025,
     volume: "45(18)",
@@ -315,7 +315,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Digital-Intelligent Planning of New-Type Distribution Networks",
-    authors: "Tao Yu, Ziyao Wang, Liming Sun, et al.",
+    authors: "Tao Yu, Ziyao Wang, Liming Sun, Wencong Xiao",
     venue: "Science Press",
     year: 2025,
     pages: "326 pp.",
