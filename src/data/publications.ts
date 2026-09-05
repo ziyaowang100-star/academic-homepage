@@ -21,6 +21,19 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    title: "Decision-Dependent Uncertainty Robust Optimization Model for Pre-disaster Measures of Flexible Distribution Networks Against Multiple Lines Overload Fault",
+    authors: "Pengyi Fan, Ziyao Wang*, Tao Yu, Zhenning Pan, Yufeng Wu, Chao Wang",
+    venue: "International Journal of Electrical Power & Energy Systems",
+    year: 2026,
+    status: "Accepted",
+    type: "Journal",
+    tags: ["Resilience Assessment", "Robust Optimization", "Distribution Networks", "Overload Faults"],
+    doi: "#",
+    paperLink: "#",
+    codeLink: "#",
+    selected: true
+  },
+  {
     title: "Spatio-temporal complementarity-driven planning for cost-effective renewable hosting capacity enhancement in flexible power distribution networks",
     authors: "Yaxiong Wu, Tao Yu, Ziyao Wang*",
     venue: "International Journal of Electrical Power & Energy Systems",
@@ -252,21 +265,6 @@ export const publications: Publication[] = [
     tags: ["Reliability Assessment", "Switch Planning"],
     doi: "https://doi.org/10.13334/j.0258-8013.pcsee.240486",
     paperLink: "https://epjournal.csee.org.cn/zh/article/doi/10.13334/j.0258-8013.pcsee.240486/",
-    codeLink: "#",
-    selected: false
-  },
-  {
-    title: "Optimal Capacity Configuration Method for Microgrids Considering Grid-connected and Islanded Frequency Constraints",
-    authors: "Xingyu Qiu, Yufeng Wu, Ziyao Wang, Tao Yu, Keying Wang, Zhenning Pan",
-    venue: "Power System Protection and Control",
-    year: 2023,
-    volume: "51(21)",
-    pages: "166-177",
-    status: "Published",
-    type: "Chinese Journal",
-    tags: ["Microgrids", "Capacity Configuration", "Frequency Constraints"],
-    doi: "#",
-    paperLink: "https://www.dlbh.net/dlbh/article/abstract/230188",
     codeLink: "#",
     selected: false
   },
