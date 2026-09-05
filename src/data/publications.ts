@@ -240,7 +240,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Key Technologies of Graph-Model-Data Fusion Supporting Digital Planning of New-Type Distribution Networks",
-    authors: "Tao Yu, Ziyao Wang, Liming Sun, Huazhen Cao, Yaxiong Wu, Yufeng Wu",
+    authors: "Tao Yu, Ziyao Wang*, Liming Sun, Huazhen Cao, Yaxiong Wu, Yufeng Wu",
     venue: "Automation of Electric Power Systems",
     year: 2024,
     volume: "48(6)",
