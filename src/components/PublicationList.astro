@@ -39,8 +39,8 @@ const publicationGroups = [
 <div class="min-w-0 space-y-10">
   {publicationGroups.map((group) => (
     <section id={group.id} class="scroll-mt-24">
-      <h3 class="mb-4 text-xl font-semibold tracking-tight text-slate-950">{group.title}</h3>
-      <div class="min-w-0 border-y border-slate-200 bg-white px-1 sm:px-3">
+      <h3 class="mb-4 text-xl font-semibold tracking-tight text-fg">{group.title}</h3>
+      <div class="min-w-0 border-y border-line bg-panel px-1 sm:px-3">
         {group.items.map((publication, index) => (
           <PublicationCard publication={publication} label={`${group.prefix}${index + 1}`} />
         ))}

@@ -1,0 +1,415 @@
+---
+import SectionTitle from "@components/SectionTitle.astro";
+
+const stages = [
+  { name: "Sense", text: "Load forecasts, network topology, corridor and equipment constraints." },
+  { name: "Reason", text: "Decompose objectives and generate candidate connection and grid schemes." },
+  { name: "Tools", text: "Power flow, short-circuit, reliability and N-1 security checks." },
+  { name: "Evaluate", text: "Trade off investment, losses, voltage quality and reliability." },
+  { name: "Reflect", text: "Detect violations or budget overruns and revise the scheme." }
+];
+---
+
+<!-- Section 1: full-screen agent planning scene -->
+<section id="agent-planning" class="ap-scene relative scroll-mt-0 overflow-hidden border-y border-line">
+  <canvas
+    id="ap-canvas"
+    aria-label="Animated illustration: a planning agent scans candidate loads, connects them to two substations step by step, then adds tie lines, while power flows along the feeders."
+  ></canvas>
+  <div class="ap-shade" aria-hidden="true"></div>
+  <div class="ap-hud" aria-hidden="true">
+    <div class="ap-r ap-st"><span>Agent</span><b id="ap-s">Initializing</b></div>
+    <div class="ap-r"><span>Planning round</span><b id="ap-i">1</b></div>
+    <div class="ap-r"><span>Loads connected</span><b id="ap-n">0</b></div>
+    <div class="ap-r ap-x"><span>Feeders</span><b id="ap-f">0</b></div>
+    <div class="ap-r ap-x"><span>Total line length</span><b id="ap-l">0.0 km</b></div>
+    <div class="ap-bar"><i id="ap-b"></i></div>
+  </div>
+  <div class="ap-copy">
+    <p class="ap-tag"><b></b>LLM Agent × Distribution Network</p>
+    <h2 class="ap-title">Advanced Super Intelligence Distribution Network Planning</h2>
+    <p class="ap-hint">Click anywhere in the scene to add a new load (Shift-click for PV) and watch the agent connect it. Visuals and numbers are illustrative.</p>
+  </div>
+</section>
+
+<!-- Section 2: the agent loop -->
+<section id="agent-loop" class="scroll-mt-20 bg-ink">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <SectionTitle
+      eyebrow="Methodology"
+      title="The Planning Agent Loop"
+      description="Planning is not a one-shot optimization but a closed loop. The language model interprets the task and decomposes objectives; professional calculations are delegated to verifiable tools, leaving a traceable record at every step."
+    />
+
+    <div class="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+      <svg class="ap-ring mx-auto w-full max-w-[420px]" viewBox="0 0 420 420" role="img" aria-label="Planning agent loop: Sense, Reason, Tools, Evaluate, Reflect">
+        <circle cx="210" cy="210" r="150" fill="none" stroke="#1a2640" stroke-width="2"></circle>
+        <circle class="ap-spin" cx="210" cy="210" r="150" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="3 14" opacity=".6"></circle>
+        <circle cx="210" cy="210" r="64" fill="#0a2230" stroke="#22d3ee" stroke-width="1.5"></circle>
+        <text x="210" y="205" text-anchor="middle" fill="#eef3fb" style="font:600 17px 'Space Grotesk',Inter,sans-serif">Planning</text>
+        <text x="210" y="226" text-anchor="middle" fill="#eef3fb" style="font:600 17px 'Space Grotesk',Inter,sans-serif">Agent</text>
+        <text x="210" y="246" text-anchor="middle" fill="#7d8ba5" style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em">LLM CORE</text>
+        <circle r="5" fill="#fbbf24"><animateMotion dur="9s" repeatCount="indefinite" path="M210,60 A150,150 0 1 1 209.9,60"></animateMotion></circle>
+        <g id="ap-ring-st"></g>
+      </svg>
+
+      <div>
+        <div class="ap-term overflow-hidden rounded-lg border border-line bg-[#03060c] shadow-soft">
+          <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-xs text-muted">
+            <span class="h-2.5 w-2.5 rounded-full bg-volt"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line-2"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line-2"></span>
+            <span class="ml-2 truncate">agent.plan(area="sample_area", horizon=2030)</span>
+          </div>
+          <div id="ap-term" class="ap-term-bd" aria-live="off"></div>
+        </div>
+        <p class="mt-3 text-sm text-muted">Terminal output is illustrative.</p>
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-3 text-sm leading-6 text-body sm:grid-cols-2 lg:grid-cols-5">
+      {stages.map((s) => (
+        <li class="border-l-2 border-accent-100 pl-4">
+          <span class="block font-semibold text-fg">{s.name}</span>
+          {s.text}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .ap-scene { height: 100svh; min-height: 640px; max-height: 1100px; background: radial-gradient(120% 90% at 70% 40%, #0a1d27 0, #04090e 70%); }
+  #ap-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .ap-shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(20deg, rgba(4, 9, 14, .95) 0, rgba(4, 9, 14, .7) 30%, rgba(4, 9, 14, 0) 58%),
+      repeating-linear-gradient(rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px); }
+  .ap-copy { position: absolute; z-index: 2; left: max(5vw, 16px); bottom: clamp(40px, 7vh, 80px); width: min(860px, 90vw); pointer-events: none; }
+  .ap-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid rgba(34, 211, 238, .35);
+    background: rgba(34, 211, 238, .06); color: #22d3ee; font: 500 13px "JetBrains Mono", ui-monospace, monospace; }
+  .ap-tag b { width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: ap-blink 1.4s infinite; }
+  .ap-title { margin: 0; color: #eef3fb; font: 700 clamp(36px, 5.6vw, 76px)/1.04 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em;
+    text-wrap: balance; text-shadow: 0 0 40px rgba(34, 211, 238, .25); }
+  .ap-hint { margin: 22px 0 0; color: #7d8ba5; font-size: 13px; }
+  .ap-hud { position: absolute; z-index: 2; top: 92px; right: max(5vw, 16px); width: 250px; padding: 14px 16px; border: 1px solid #1a2640; border-radius: 6px;
+    background: rgba(4, 9, 14, .8); backdrop-filter: blur(6px); color: #7d8ba5; font: 13px/1.5 "JetBrains Mono", ui-monospace, monospace; pointer-events: none; }
+  .ap-r { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; white-space: nowrap; }
+  .ap-r b { color: #eef3fb; font: 600 14px "Space Grotesk", Inter, sans-serif; font-variant-numeric: tabular-nums; }
+  .ap-st b { color: #fbbf24; }
+  .ap-bar { height: 3px; margin-top: 10px; background: #1a2640; border-radius: 2px; }
+  .ap-bar i { display: block; height: 100%; width: 0; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; transition: width .3s; }
+  .ap-ring .ap-spin { transform-origin: 210px 210px; animation: ap-spin 40s linear infinite; }
+  .ap-ring .ap-node circle { fill: #0c1322; stroke: #2a3b5e; stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+  .ap-ring .ap-node text { fill: #b3c0d6; font: 600 14px Inter, system-ui, sans-serif; transition: fill .4s; }
+  .ap-ring .ap-node.on circle { fill: #22d3ee; stroke: #67e8f9; filter: drop-shadow(0 0 12px rgba(34, 211, 238, .6)); }
+  .ap-ring .ap-node.on text { fill: #05080f; }
+  .ap-term-bd { height: 320px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 14px 16px; color: #cbd5e1; font: 13px/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .ap-ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ap-tag { color: #67e8f9; }
+  .ap-tag.ap-tool { color: #fbbf24; }
+  .ap-cur { display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: #67e8f9; animation: ap-blink 1s steps(1) infinite; }
+  @keyframes ap-spin { to { transform: rotate(360deg); } }
+  @keyframes ap-blink { 50% { opacity: 0; } }
+  @media (max-width: 640px) {
+    .ap-scene { height: auto; min-height: 0; max-height: none; }
+    #ap-canvas { height: 460px; bottom: auto; }
+    .ap-shade { background: linear-gradient(0deg, #04090e 0, #04090e calc(100% - 470px), rgba(4, 9, 14, 0) calc(100% - 330px)); }
+    .ap-copy { position: relative; left: auto; bottom: auto; width: auto; padding: 430px 16px 48px; }
+    .ap-hud { left: 16px; right: 16px; top: 16px; width: auto; display: flex; flex-wrap: wrap; gap: 0 16px; padding: 8px 10px; }
+    .ap-hud .ap-x, .ap-hud .ap-bar { display: none; }
+    .ap-copy { bottom: 28px; }
+    .ap-term-bd { height: 300px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ap-ring .ap-spin, .ap-cur, .ap-tag b { animation: none; }
+  }
+</style>
+
+<script is:inline>
+{
+  /* ---------- Animated planning panel ---------- */
+  const cv = document.getElementById("ap-canvas");
+  if (cv) {
+    const cx = cv.getContext("2d");
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (id) => document.getElementById(id);
+    const CY = "34,211,238", HOT = "251,191,36";
+    const DUR = { scan: RM ? 0 : 340, build: RM ? 0 : 280, tie: RM ? 0 : 520, hold: 7000, fade: 1300 };
+    const STATE = { scan: "Scanning", build: "Building line", tie: "Adding ties", hold: "Scheme ready", fade: "Re-planning" };
+    let W = 0, H = 0, bg = null, nodes = [], cands = [], edges = [], parts = [], arcs = [], ties = [], subF = [], fs = [], feeders = 0;
+    let phase = "scan", phaseT = 0, target = null, tieI = 0, iter = 0, total = 0, totLen = 0, last = 0, vis = false;
+    const ret = { x: 0, y: 0 }, mouse = { x: -999, y: -999 };
+    const rnd = (a, b) => a + Math.random() * (b - a), snap = (v) => Math.round(v / 8) * 8, now = () => performance.now();
+    const fast = (k) => (nodes.length > 14 ? k : 1);
+
+    const lpath = (a, b) => {
+      const m = Math.abs(b.x - a.x) > Math.abs(b.y - a.y) ? { x: b.x, y: a.y } : { x: a.x, y: b.y };
+      return { pts: [{ x: a.x, y: a.y }, m, { x: b.x, y: b.y }], len: Math.abs(b.x - a.x) + Math.abs(b.y - a.y) };
+    };
+    const posAt = (e, s) => {
+      const [a, m, b] = e.pts, l1 = Math.abs(m.x - a.x) + Math.abs(m.y - a.y);
+      if (s <= l1) { const t = l1 ? s / l1 : 1; return { x: a.x + (m.x - a.x) * t, y: a.y + (m.y - a.y) * t }; }
+      const l2 = e.len - l1, t = l2 ? Math.min(1, (s - l1) / l2) : 1;
+      return { x: m.x + (b.x - m.x) * t, y: m.y + (b.y - m.y) * t };
+    };
+    const strokePart = (e, s) => {
+      const [a, m] = e.pts, l1 = Math.abs(m.x - a.x) + Math.abs(m.y - a.y);
+      cx.beginPath(); cx.moveTo(a.x, a.y); if (s > l1) cx.lineTo(m.x, m.y);
+      const p = posAt(e, s); cx.lineTo(p.x, p.y); cx.stroke(); return p;
+    };
+    const setPhase = (p) => { phase = p; phaseT = now(); $("ap-s").textContent = STATE[p]; };
+    const hud = () => {
+      const done = nodes.length - 2;
+      $("ap-i").textContent = iter; $("ap-n").textContent = done + " / " + total;
+      $("ap-f").textContent = feeders; $("ap-l").textContent = (totLen * 0.012).toFixed(1) + " km";
+      $("ap-b").style.width = (total ? (done / total) * 100 : 0) + "%";
+    };
+    const blocked = (x, y) => (W > 640 ? x > W - 300 && y < 230 : y < 90);
+
+    function reset() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bg = document.createElement("canvas"); bg.width = W * dpr; bg.height = H * dpr;
+      const b = bg.getContext("2d"); b.scale(dpr, dpr);
+      for (let x = 0; x < W; x += 32) for (let y = 0; y < H; y += 32) {
+        b.fillStyle = x % 128 || y % 128 ? "rgba(148,180,220,.07)" : "rgba(148,180,220,.2)"; b.fillRect(x, y, 1.5, 1.5);
+      }
+      nodes = []; cands = []; edges = []; parts = []; arcs = []; ties = []; subF = [0, 0]; fs = []; feeders = 0; totLen = 0;
+      const wide = W > 760, subs = wide ? [[0.6, 0.3], [0.84, 0.68]] : [[0.3, 0.38], [0.72, 0.7]];
+      subs.forEach((s, i) => nodes.push({ x: snap(s[0] * W), y: snap(s[1] * H), t: "sub", s: i, f: -1, k: [], g: 0 }));
+      const n = Math.round(Math.min(84, Math.max(26, ((W * H) / 15000) ))), gap = Math.sqrt((W * H) / n) * 0.6;
+      let tries = 0;
+      while (cands.length < n && tries++ < 5000) {
+        const x = snap(rnd(0.04, 0.97) * W), y = snap(rnd(0.08, wide ? 0.95 : 0.88) * H);
+        if (!blocked(x, y) && cands.concat(nodes).every((c) => Math.hypot(c.x - x, c.y - y) > gap))
+          cands.push({ x, y, t: Math.random() < 0.15 ? "dg" : "load" });
+      }
+      total = cands.length; ret.x = nodes[0].x; ret.y = nodes[0].y; iter++; target = null; setPhase("scan"); hud();
+      if (RM) { while (phase !== "hold") update(now(), 0); }
+    }
+
+    function pickNext() {
+      const MAXF = 4, CAP = Math.ceil(total / (2 * MAXF)) + 5; let best = null;
+      for (const c of cands) {
+        const al = [];
+        nodes.forEach((nd, i) => {
+          if (nd.t === "sub" ? subF[nd.s] >= MAXF : fs[nd.f] >= CAP) return;
+          let d = Math.abs(c.x - nd.x) + Math.abs(c.y - nd.y); if (nd.t === "sub") d *= 1.4; al.push([d, i]);
+        });
+        if (!al.length) continue;
+        al.sort((a, b) => a[0] - b[0]);
+        if (!best || al[0][0] < best.d) best = { c, d: al[0][0], n: al[0][1], alts: al.slice(0, 3).map((a) => a[1]) };
+      }
+      if (best) Object.assign(best, lpath(nodes[best.n], best.c));
+      return best;
+    }
+
+    function connect() {
+      const T = target, p = nodes[T.n]; let f = p.f;
+      if (p.t === "sub") { f = feeders++; subF[p.s]++; fs[f] = 0; }
+      fs[f]++;
+      nodes.push({ x: T.c.x, y: T.c.y, t: T.c.t, s: p.s, f, k: [], g: 1 });
+      edges.push({ a: T.n, b: nodes.length - 1, pts: T.pts, len: T.len }); p.k.push(edges.length - 1);
+      cands.splice(cands.indexOf(T.c), 1); totLen += T.len;
+      if (!RM) {
+        const pts = [];
+        for (let i = 0; i <= 10; i++) { const q = posAt(T, (T.len * i) / 10); pts.push({ x: q.x + rnd(-7, 7), y: q.y + rnd(-7, 7) }); }
+        arcs.push({ pts, t: now() });
+      }
+      target = null; hud();
+    }
+
+    function planTies() {
+      const lv = nodes.map((n, i) => [n, i]).filter(([n]) => n.t !== "sub" && !n.k.length), pr = [];
+      for (let i = 0; i < lv.length; i++) for (let j = i + 1; j < lv.length; j++) {
+        const [a] = lv[i], [b] = lv[j];
+        if (a.f !== b.f) pr.push([Math.abs(a.x - b.x) + Math.abs(a.y - b.y), lv[i][1], lv[j][1]]);
+      }
+      pr.sort((a, b) => a[0] - b[0]);
+      const used = new Set(); ties = [];
+      for (const [, i, j] of pr) {
+        if (used.has(i) || used.has(j)) continue;
+        used.add(i); used.add(j); ties.push(lpath(nodes[i], nodes[j])); if (ties.length >= 4) break;
+      }
+      tieI = 0;
+    }
+
+    function update(t, dt) {
+      const el = t - phaseT;
+      if (phase === "scan") {
+        if (!target) { target = pickNext(); if (!target) { planTies(); setPhase("tie"); return; } }
+        if (el >= DUR.scan * fast(0.55)) setPhase("build");
+      } else if (phase === "build") { if (el >= DUR.build * fast(0.6)) { connect(); setPhase("scan"); } }
+      else if (phase === "tie") { if (el >= DUR.tie) { tieI++; phaseT = t; if (tieI >= ties.length) setPhase("hold"); } }
+      else if (phase === "hold") { if (cands.length && !RM) setPhase("scan"); else if (!RM && el > DUR.hold) setPhase("fade"); }
+      else if (phase === "fade" && el > DUR.fade) reset();
+      if (target) { const k = Math.min(1, dt * 9); ret.x += (target.c.x - ret.x) * k; ret.y += (target.c.y - ret.y) * k; }
+      if (RM) return;
+      for (const e of edges) if (nodes[e.a].t === "sub" && Math.random() < dt * 3.2 && parts.length < 480) parts.push({ e, s: 0, v: rnd(90, 170) });
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.s += p.v * dt;
+        if (p.s >= p.e.len) {
+          const nd = nodes[p.e.b];
+          if (nd.k.length) { p.s -= p.e.len; p.e = edges[nd.k[(Math.random() * nd.k.length) | 0]]; }
+          else { nd.g = Math.max(nd.g, 0.7); parts.splice(i, 1); }
+        }
+      }
+      for (const n of nodes) n.g = Math.max(0, n.g - dt * 1.4);
+    }
+
+    function draw(t) {
+      cx.clearRect(0, 0, W, H);
+      cx.globalAlpha = phase === "fade" ? Math.max(0, 1 - (t - phaseT) / DUR.fade) : 1;
+      cx.drawImage(bg, 0, 0, W, H);
+      if (mouse.x > -900) {
+        const g = cx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
+        g.addColorStop(0, "rgba(" + CY + ",.12)"); g.addColorStop(1, "rgba(" + CY + ",0)"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      }
+      for (const c of cands) {
+        const pl = 0.35 + 0.25 * Math.sin(t / 600 + c.x);
+        cx.strokeStyle = "rgba(160,185,215," + pl * 0.6 + ")"; cx.lineWidth = 1; cx.strokeRect(c.x - 3, c.y - 3, 6, 6);
+      }
+      cx.lineJoin = "round";
+      cx.strokeStyle = "rgba(" + CY + ",.38)"; cx.lineWidth = 1.6; for (const e of edges) strokePart(e, e.len);
+      cx.globalCompositeOperation = "lighter";
+      cx.strokeStyle = "rgba(" + CY + ",.08)"; cx.lineWidth = 7; for (const e of edges) strokePart(e, e.len);
+      if (phase === "tie" || phase === "hold" || phase === "fade") {
+        cx.setLineDash([6, 6]); cx.lineWidth = 1.6; cx.strokeStyle = "rgba(" + HOT + ",.85)";
+        ties.forEach((e, i) => { if (i > tieI) return; strokePart(e, i < tieI ? e.len : e.len * Math.min(1, (t - phaseT) / (DUR.tie || 1))); });
+        cx.setLineDash([]);
+      }
+      for (const p of parts) {
+        const a = posAt(p.e, Math.max(0, p.s - 18)), b = posAt(p.e, p.s);
+        cx.strokeStyle = "rgba(" + CY + ",.9)"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        cx.fillStyle = "rgba(" + CY + ",.18)"; cx.beginPath(); cx.arc(b.x, b.y, 6, 0, 7); cx.fill();
+        cx.fillStyle = "#eef6ff"; cx.beginPath(); cx.arc(b.x, b.y, 1.8, 0, 7); cx.fill();
+      }
+      for (let i = arcs.length - 1; i >= 0; i--) {
+        const a = arcs[i], k = 1 - (t - a.t) / 320;
+        if (k <= 0) { arcs.splice(i, 1); continue; }
+        cx.strokeStyle = "rgba(225,238,255," + k + ")"; cx.lineWidth = 1.4; cx.beginPath();
+        a.pts.forEach((p, j) => (j ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y))); cx.stroke();
+      }
+      if (target && phase === "build") {
+        cx.strokeStyle = "rgba(" + CY + ",1)"; cx.lineWidth = 2.4;
+        const p = strokePart(target, target.len * Math.min(1, (t - phaseT) / (DUR.build * fast(0.6) || 1)));
+        cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(p.x, p.y, 3, 0, 7); cx.fill();
+      }
+      cx.globalCompositeOperation = "source-over";
+      cx.font = '13px "JetBrains Mono", ui-monospace, monospace';
+      for (const n of nodes) {
+        const near = Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / 140), g = Math.max(n.g, near);
+        if (n.t === "sub") {
+          const r = 12;
+          cx.fillStyle = "#070d18"; cx.strokeStyle = "rgb(" + CY + ")"; cx.lineWidth = 2;
+          cx.fillRect(n.x - r, n.y - r, r * 2, r * 2); cx.strokeRect(n.x - r, n.y - r, r * 2, r * 2); cx.strokeRect(n.x - 4.5, n.y - 4.5, 9, 9);
+          cx.save(); cx.translate(n.x, n.y); cx.rotate(RM ? 0 : t / 2200); cx.setLineDash([4, 8]);
+          cx.strokeStyle = "rgba(" + CY + ",.55)"; cx.beginPath(); cx.arc(0, 0, 23, 0, 7); cx.stroke(); cx.restore(); cx.setLineDash([]);
+          const lbl = "Substation " + "AB"[n.s], lw = cx.measureText(lbl).width;
+          cx.fillStyle = "#cfe0f5"; cx.fillText(lbl, n.x + 30 + lw > W - 6 ? n.x - 30 - lw : n.x + 30, n.y + 4);
+        } else if (n.t === "dg") {
+          cx.save(); cx.translate(n.x, n.y); cx.rotate(Math.PI / 4);
+          cx.fillStyle = "#070d18"; cx.fillRect(-4.5, -4.5, 9, 9);
+          cx.strokeStyle = "rgba(" + HOT + "," + (0.7 + 0.3 * g) + ")"; cx.lineWidth = 1.6; cx.strokeRect(-4.5, -4.5, 9, 9); cx.restore();
+        } else {
+          cx.fillStyle = "#070d18"; cx.fillRect(n.x - 3.5, n.y - 3.5, 7, 7);
+          cx.strokeStyle = "rgba(" + CY + "," + (0.6 + 0.4 * g) + ")"; cx.lineWidth = 1.4; cx.strokeRect(n.x - 3.5, n.y - 3.5, 7, 7);
+        }
+        if (g > 0.05 && n.t !== "sub") {
+          cx.globalCompositeOperation = "lighter";
+          cx.fillStyle = "rgba(" + (n.t === "dg" ? HOT : CY) + "," + g * 0.35 + ")";
+          cx.beginPath(); cx.arc(n.x, n.y, 12 * g + 4, 0, 7); cx.fill(); cx.globalCompositeOperation = "source-over";
+        }
+      }
+      if (target && (phase === "scan" || phase === "build")) {
+        const x = ret.x, y = ret.y;
+        cx.strokeStyle = "rgba(" + HOT + ",.12)"; cx.lineWidth = 1;
+        cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke();
+        if (phase === "scan") {
+          cx.setLineDash([3, 5]); cx.strokeStyle = "rgba(" + HOT + ",.45)";
+          target.alts.forEach((i) => { const n = nodes[i]; cx.beginPath(); cx.moveTo(n.x, n.y); cx.lineTo(target.c.x, target.c.y); cx.stroke(); });
+          cx.setLineDash([]);
+        }
+        const r = 15 + 3 * Math.sin(t / 120);
+        cx.save(); cx.translate(x, y); cx.rotate(t / 700); cx.strokeStyle = "rgba(" + HOT + ",.95)"; cx.lineWidth = 1.8;
+        for (let i = 0; i < 4; i++) { cx.rotate(Math.PI / 2); cx.beginPath(); cx.moveTo(r, -6); cx.lineTo(r, -r); cx.lineTo(6, -r); cx.stroke(); }
+        cx.restore();
+        const lb = (target.c.t === "dg" ? "PV connection · " : "Load connection · ") + Math.round(target.len * 12) + " m";
+        const w = cx.measureText(lb).width, tx = x + 28 + w > W - 8 ? x - 28 - w : x + 28;
+        cx.fillStyle = "rgba(7,13,24,.88)"; cx.fillRect(tx - 6, y - 31, w + 12, 21);
+        cx.fillStyle = "rgb(" + HOT + ")"; cx.fillText(lb, tx, y - 16);
+      }
+      cx.globalAlpha = 1;
+    }
+
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!vis) { last = t; return; }
+      const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; update(t, dt); draw(t);
+    }
+    cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+    cv.addEventListener("click", (e) => {
+      const r = cv.getBoundingClientRect(), x = snap(e.clientX - r.left), y = snap(e.clientY - r.top);
+      if (phase === "fade" || cands.concat(nodes).some((c) => Math.hypot(c.x - x, c.y - y) < 24)) return;
+      cands.push({ x, y, t: e.shiftKey ? "dg" : "load" }); total++; ties = []; hud();
+      if (RM) { setPhase("scan"); while (phase !== "hold") update(now(), 0); draw(now()); }
+    });
+    let rt;
+    const apResize = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { reset(); draw(now()); }, 150); });
+    apResize.observe(cv);
+    const apVis = new IntersectionObserver((es) => { vis = es[0].isIntersecting; });
+    apVis.observe(cv);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Agent loop: ring + terminal ---------- */
+  const ring = document.getElementById("ap-ring-st"), term = document.getElementById("ap-term");
+  if (ring && term) {
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ST = ["Sense", "Reason", "Tools", "Evaluate", "Reflect"];
+    ring.innerHTML = ST.map((s, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5, x = 210 + 150 * Math.cos(a), y = 210 + 150 * Math.sin(a);
+      return '<g class="ap-node" data-i="' + i + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="38"/><text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle">' + s + "</text></g>";
+    }).join("");
+    const LOG = [
+      [0, "Load forecast 2026–2030 for the sample area: 23 new connection requests"],
+      [0, "Topology loaded: 2 substations, 8 × 10 kV feeders"],
+      [1, "Objectives: min. investment · min. losses · N-1 secure · V ∈ [0.93, 1.07] p.u."],
+      [1, "Generate candidate schemes A / B / C, reuse existing corridors first"],
+      [2, 'power_flow(case="F3", load="peak") → end-node voltage 0.928 p.u. (violation)'],
+      [2, 'reliability(feeders=["F3","F5"]) → done'],
+      [1, "Scheme B: new F3–F5 tie switch, PV connected at node 17"],
+      [2, 'n_minus_1(plan="B") → all contingencies passed'],
+      [3, "Scheme B: voltage restored, losses reduced, investment at budget limit"],
+      [4, "Slightly over budget → switch to an existing cable corridor and re-check"],
+      [2, 'power_flow(plan="B2") → all nodes within limits'],
+      [3, "Output scheme B2 with full decision trace ✓"]
+    ];
+    let li = 0, ci = 0, tv = false, cur = null;
+    const stage = (i) => ring.querySelectorAll(".ap-node").forEach((g) => g.classList.toggle("on", +g.dataset.i === i));
+    const newLine = () => {
+      const [s, txt] = LOG[li]; stage(s);
+      const d = document.createElement("div"); d.className = "ap-ln";
+      const k = document.createElement("span"); k.className = "ap-tag" + (s === 2 ? " ap-tool" : ""); k.textContent = "[" + ST[s] + "]";
+      const tx = document.createElement("span"), c = document.createElement("span"); c.className = "ap-cur";
+      d.append(k, tx, c); term.appendChild(d);
+      while (term.children.length > 9) term.firstChild.remove();
+      cur = { tx, c, txt: " " + txt }; ci = 0;
+    };
+    const tick = () => {
+      if (!tv) { setTimeout(tick, 400); return; }
+      if (!cur) newLine();
+      if (RM) { cur.tx.textContent = cur.txt; ci = cur.txt.length; } else { ci++; cur.tx.textContent = cur.txt.slice(0, ci); }
+      if (ci >= cur.txt.length) {
+        cur.c.remove(); cur = null; li = (li + 1) % LOG.length;
+        if (li === 0) { setTimeout(() => { term.innerHTML = ""; tick(); }, 2200); return; }
+        setTimeout(tick, 650);
+      } else setTimeout(tick, 24);
+    };
+    const apTermVis = new IntersectionObserver((es) => { tv = es[0].isIntersecting; });
+    apTermVis.observe(term);
+    tick();
+  }
+}
+</script>

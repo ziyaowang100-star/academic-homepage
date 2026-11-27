@@ -45,6 +45,10 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#05080f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={profile.keywords.join(", ")} />
@@ -58,7 +62,7 @@ const personJsonLd = {
     <meta name="twitter:description" content={description} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
-  <body class="min-h-screen bg-white text-slate-800 antialiased">
+  <body class="min-h-screen bg-ink text-body antialiased">
     <Header />
     <main>
       <slot />
