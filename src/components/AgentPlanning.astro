@@ -1,13 +1,5 @@
 ---
-import SectionTitle from "@components/SectionTitle.astro";
 
-const stages = [
-  { name: "Sense", text: "Load forecasts, network topology, corridor and equipment constraints." },
-  { name: "Reason", text: "Decompose objectives and generate candidate connection and grid schemes." },
-  { name: "Tools", text: "Power flow, short-circuit, reliability and N-1 security checks." },
-  { name: "Evaluate", text: "Trade off investment, losses, voltage quality and reliability." },
-  { name: "Reflect", text: "Detect violations or budget overruns and revise the scheme." }
-];
 ---
 
 <!-- Section 1: full-screen agent planning scene -->
@@ -29,52 +21,6 @@ const stages = [
     <p class="ap-tag"><b></b>Agentic Superintelligence × Power Distribution Network</p>
     <h2 class="ap-title">Bridging <em class="ap-key">Fundamental Research</em> and <em class="ap-key">Real&#8209;World</em> Autonomous Grid Planning</h2>
     <p class="ap-hint">Click anywhere in the scene to add a new load (Shift-click for PV) and watch the agent connect it. Visuals and numbers are illustrative.</p>
-  </div>
-</section>
-
-<!-- Section 2: the agent loop -->
-<section id="agent-loop" class="scroll-mt-20 bg-ink">
-  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <SectionTitle
-      eyebrow="Methodology"
-      title="The Planning Agent Loop"
-      description="Planning is not a one-shot optimization but a closed loop. The language model interprets the task and decomposes objectives; professional calculations are delegated to verifiable tools, leaving a traceable record at every step."
-    />
-
-    <div class="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-      <svg class="ap-ring mx-auto w-full max-w-[420px]" viewBox="0 0 420 420" role="img" aria-label="Planning agent loop: Sense, Reason, Tools, Evaluate, Reflect">
-        <circle cx="210" cy="210" r="150" fill="none" stroke="#1a2640" stroke-width="2"></circle>
-        <circle class="ap-spin" cx="210" cy="210" r="150" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="3 14" opacity=".6"></circle>
-        <circle cx="210" cy="210" r="64" fill="#0a2230" stroke="#22d3ee" stroke-width="1.5"></circle>
-        <text x="210" y="205" text-anchor="middle" fill="#eef3fb" style="font:600 17px 'Space Grotesk',Inter,sans-serif">Planning</text>
-        <text x="210" y="226" text-anchor="middle" fill="#eef3fb" style="font:600 17px 'Space Grotesk',Inter,sans-serif">Agent</text>
-        <text x="210" y="246" text-anchor="middle" fill="#7d8ba5" style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.12em">LLM CORE</text>
-        <circle r="5" fill="#fbbf24"><animateMotion dur="9s" repeatCount="indefinite" path="M210,60 A150,150 0 1 1 209.9,60"></animateMotion></circle>
-        <g id="ap-ring-st"></g>
-      </svg>
-
-      <div>
-        <div class="ap-term overflow-hidden rounded-lg border border-line bg-[#03060c] shadow-soft">
-          <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-xs text-muted">
-            <span class="h-2.5 w-2.5 rounded-full bg-volt"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-line-2"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-line-2"></span>
-            <span class="ml-2 truncate">agent.plan(area="sample_area", horizon=2030)</span>
-          </div>
-          <div id="ap-term" class="ap-term-bd" aria-live="off"></div>
-        </div>
-        <p class="mt-3 text-sm text-muted">Terminal output is illustrative.</p>
-      </div>
-    </div>
-
-    <ul class="mt-10 grid gap-3 text-sm leading-6 text-body sm:grid-cols-2 lg:grid-cols-5">
-      {stages.map((s) => (
-        <li class="border-l-2 border-accent-100 pl-4">
-          <span class="block font-semibold text-fg">{s.name}</span>
-          {s.text}
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -364,53 +310,5 @@ const stages = [
     requestAnimationFrame(frame);
   }
 
-  /* ---------- Agent loop: ring + terminal ---------- */
-  const ring = document.getElementById("ap-ring-st"), term = document.getElementById("ap-term");
-  if (ring && term) {
-    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ST = ["Sense", "Reason", "Tools", "Evaluate", "Reflect"];
-    ring.innerHTML = ST.map((s, i) => {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5, x = 210 + 150 * Math.cos(a), y = 210 + 150 * Math.sin(a);
-      return '<g class="ap-node" data-i="' + i + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="38"/><text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle">' + s + "</text></g>";
-    }).join("");
-    const LOG = [
-      [0, "Load forecast 2026–2030 for the sample area: 23 new connection requests"],
-      [0, "Topology loaded: 2 substations, 8 × 10 kV feeders"],
-      [1, "Objectives: min. investment · min. losses · N-1 secure · V ∈ [0.93, 1.07] p.u."],
-      [1, "Generate candidate schemes A / B / C, reuse existing corridors first"],
-      [2, 'power_flow(case="F3", load="peak") → end-node voltage 0.928 p.u. (violation)'],
-      [2, 'reliability(feeders=["F3","F5"]) → done'],
-      [1, "Scheme B: new F3–F5 tie switch, PV connected at node 17"],
-      [2, 'n_minus_1(plan="B") → all contingencies passed'],
-      [3, "Scheme B: voltage restored, losses reduced, investment at budget limit"],
-      [4, "Slightly over budget → switch to an existing cable corridor and re-check"],
-      [2, 'power_flow(plan="B2") → all nodes within limits'],
-      [3, "Output scheme B2 with full decision trace ✓"]
-    ];
-    let li = 0, ci = 0, tv = false, cur = null;
-    const stage = (i) => ring.querySelectorAll(".ap-node").forEach((g) => g.classList.toggle("on", +g.dataset.i === i));
-    const newLine = () => {
-      const [s, txt] = LOG[li]; stage(s);
-      const d = document.createElement("div"); d.className = "ap-ln";
-      const k = document.createElement("span"); k.className = "ap-tag" + (s === 2 ? " ap-tool" : ""); k.textContent = "[" + ST[s] + "]";
-      const tx = document.createElement("span"), c = document.createElement("span"); c.className = "ap-cur";
-      d.append(k, tx, c); term.appendChild(d);
-      while (term.children.length > 9) term.firstChild.remove();
-      cur = { tx, c, txt: " " + txt }; ci = 0;
-    };
-    const tick = () => {
-      if (!tv) { setTimeout(tick, 400); return; }
-      if (!cur) newLine();
-      if (RM) { cur.tx.textContent = cur.txt; ci = cur.txt.length; } else { ci++; cur.tx.textContent = cur.txt.slice(0, ci); }
-      if (ci >= cur.txt.length) {
-        cur.c.remove(); cur = null; li = (li + 1) % LOG.length;
-        if (li === 0) { setTimeout(() => { term.innerHTML = ""; tick(); }, 2200); return; }
-        setTimeout(tick, 650);
-      } else setTimeout(tick, 24);
-    };
-    const apTermVis = new IntersectionObserver((es) => { tv = es[0].isIntersecting; });
-    apTermVis.observe(term);
-    tick();
-  }
 }
 </script>
