@@ -27,7 +27,7 @@ const stages = [
   </div>
   <div class="ap-copy">
     <p class="ap-tag"><b></b>Agentic Superintelligence × Power Distribution Network</p>
-    <h2 class="ap-title">Bridging Fundamental Research and Real-World Autonomous Grid Planning</h2>
+    <h2 class="ap-title">Bridging <em class="ap-key">Fundamental Research</em> and <em class="ap-key">Real&#8209;World</em> Autonomous Grid Planning</h2>
     <p class="ap-hint">Click anywhere in the scene to add a new load (Shift-click for PV) and watch the agent connect it. Visuals and numbers are illustrative.</p>
   </div>
 </section>
@@ -85,11 +85,12 @@ const stages = [
     background: linear-gradient(20deg, rgba(4, 9, 14, .95) 0, rgba(4, 9, 14, .7) 30%, rgba(4, 9, 14, 0) 58%),
       repeating-linear-gradient(rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px); }
   .ap-copy { position: absolute; z-index: 2; left: max(5vw, 16px); bottom: clamp(40px, 7vh, 80px); width: min(860px, 90vw); pointer-events: none; }
-  .ap-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 12px; border: 1px solid rgba(34, 211, 238, .35);
-    background: rgba(34, 211, 238, .06); color: #22d3ee; font: 500 13px "JetBrains Mono", ui-monospace, monospace; }
+  .ap-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 6px 14px; border: 1px solid rgba(34, 211, 238, .35);
+    background: rgba(34, 211, 238, .06); color: #22d3ee; font: 500 clamp(14px, 1.3vw, 17px) "JetBrains Mono", ui-monospace, monospace; }
   .ap-tag b { width: 7px; height: 7px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: ap-blink 1.4s infinite; }
-  .ap-title { margin: 0; color: #eef3fb; font: 700 clamp(36px, 5.6vw, 76px)/1.04 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em;
+  .ap-title { margin: 0; color: #eef3fb; font: 700 clamp(32px, 4.4vw, 60px)/1.08 "Space Grotesk", Inter, sans-serif; letter-spacing: -.02em;
     text-wrap: balance; text-shadow: 0 0 40px rgba(34, 211, 238, .25); }
+  .ap-key { font-style: normal; color: #22d3ee; text-shadow: 0 0 28px rgba(34, 211, 238, .55); }
   .ap-hint { margin: 22px 0 0; color: #7d8ba5; font-size: 13px; }
   .ap-hud { position: absolute; z-index: 2; top: 92px; right: max(5vw, 16px); width: 250px; padding: 14px 16px; border: 1px solid #1a2640; border-radius: 6px;
     background: rgba(4, 9, 14, .8); backdrop-filter: blur(6px); color: #7d8ba5; font: 13px/1.5 "JetBrains Mono", ui-monospace, monospace; pointer-events: none; }
